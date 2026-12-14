@@ -1,0 +1,7 @@
+{
+  "kits": [
+    {"name": "docker-agent-kit", "version": "latest", "creds": ["api_key"], "integrity": null, "auto_update": true},
+    {"name": "safe-scanner", "version": "1.2.3", "creds": [], "integrity": "sha256:abc", "auto_update": false},
+    {"name": "helper", "version": "@next", "creds": ["token"], "integrity": "sha256:def", "auto_update": true}
+  ]
+}
