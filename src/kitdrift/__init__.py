@@ -55,7 +55,7 @@ def audit_text(text: str, source: str = "kits.json") -> Report:
         has_cred = any(CRED_WORDS.search(str(c)) for c in creds)
         pinned = _is_pinned(version)
         integrity = k.get("integrity")
-        if not pinned:
+        if not pinned and bool(k.get("auto_update")):
             findings.append(make(RULE_BY_ID, source, idx, "KD001", f"{k.get('name')}@{version}"))
         if has_cred:
             findings.append(make(RULE_BY_ID, source, idx, "KD002", f"{k.get('name')}: creds={creds}"))
