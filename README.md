@@ -6,20 +6,32 @@
 
 ```bash
 cd kitdrift
-python -m pip install -e .
+python -m pip install "kitdrift @ git+https://github.com/xuange-hu/kitdrift@v1"
 python -m kitdrift --kits config/kits.json
 python -m kitdrift --kits config/kits.json --format json
 python -m kitdrift --kits config/kits.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 kitdrift report
   scanned   : 3
-  findings  : 2
-  [critical  ] KD001 kits.json:2 kit follows latest version
-             evidence: docker-agent-kit@latest creds=[api_key]
+  findings  : 7
+  [critical] KD001 kits.json:1 kit follows latest version
+             evidence: docker-agent-kit@latest
+  [critical] KD001 kits.json:3 kit follows latest version
+             evidence: helper@@next
+  [high    ] KD002 kits.json:1 kit has credential scope
+             evidence: docker-agent-kit: creds=['api_key']
+  [high    ] KD003 kits.json:1 no integrity pin on kit
+             evidence: docker-agent-kit: integrity=null
+  [high    ] KD002 kits.json:3 kit has credential scope
+             evidence: helper: creds=['token']
+  [medium  ] KD004 kits.json:1 auto-update without review
+             evidence: docker-agent-kit: auto_update=true
+  [medium  ] KD004 kits.json:3 auto-update without review
+             evidence: helper: auto_update=true
 ```
 
 ## 规则表
