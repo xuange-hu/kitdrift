@@ -1,5 +1,8 @@
 # kitdrift
 
+
+[![ci](https://github.com/xuange-hu/kitdrift/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/kitdrift/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/kitdrift/releases/tag/v1)
+
 **Docker Sandboxes 事件：第三方 agent kit 一次「恶意更新」就泄了开发者的 API key。kitdrift 用「版本固定 × 来源校验 × 权限范围」对账，找出「自动跟随更新」的那个 kit。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
